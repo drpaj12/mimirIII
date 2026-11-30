@@ -1,0 +1,9 @@
+design	after_proc	after_opt	before_lower
+BARREL_ROTATE_16_N10_K6_C16to16_NOT_PIPELINED	dff=3 eq=15 logic_not=1 pmux=1	dff=3 eq=15 logic_not=1 pmux=1	dff=3 eq=15 pmux=1
+BARREL_ROTATE_16_N10_K6_C16to1_NOT_PIPELINED	dff=3 eq=240 logic_not=16 pmux=16	dff=3 eq=15 logic_not=1 pmux=16	dff=3 eq=15 pmux=16
+BARREL_ROTATE_16_N10_K6_C4to1_NOT_PIPELINED	dff=3 eq=96 logic_not=32 pmux=32	dff=3 eq=6 logic_not=2 pmux=32	dff=3 eq=6 pmux=32
+BARREL_ROTATE_16_N10_K6_C4to1_PIPELINED	dff=5 eq=96 logic_not=32 pmux=32	dff=5 eq=6 logic_not=2 pmux=32	dff=5 eq=6 pmux=32
+BARREL_SHIFTLEFT_16_N10_K6_C16to16_NOT_PIPELINED	dff=3 eq=15 logic_not=1 pmux=1	dff=3 eq=15 logic_not=1 pmux=1	dff=3 eq=15 pmux=1
+BARREL_SHIFTLEFT_16_N10_K6_C16to1_NOT_PIPELINED	dff=3 eq=240 logic_not=16 pmux=16	dff=3 eq=15 logic_not=1 pmux=16 reduce_or=14	dff=3 eq=15 pmux=15 reduce_or=14 sdff=1
+BARREL_SHIFTLEFT_16_N10_K6_C4to1_NOT_PIPELINED	dff=3 eq=96 logic_not=32 pmux=32	dff=3 eq=6 logic_not=2 pmux=32 reduce_or=4	dff=3 eq=6 mux=1 pmux=27 reduce_or=4 sdff=1
+BARREL_SHIFTLEFT_16_N10_K6_C4to1_PIPELINED	dff=5 eq=96 logic_not=32 pmux=32	dff=5 eq=6 logic_not=2 pmux=32 reduce_or=4	dff=5 eq=6 pmux=27 reduce_or=4 sdff=2

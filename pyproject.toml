@@ -28,7 +28,9 @@ mimir = ["data/*.toml"]
 
 [tool.ruff]
 line-length = 100
-extend-exclude = ["tests/fixtures"]
+# suites/mux-barrel/tools: scripts moved verbatim from the mux line (byte-for-byte algorithms, not
+# restyled because the flow is not rerun); ruff does not check them. Agent default, see the PR.
+extend-exclude = ["tests/fixtures", "suites/mux-barrel/tools"]
 target-version = "py311"
 
 [tool.ruff.lint]
