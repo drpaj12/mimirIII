@@ -220,3 +220,16 @@ venue = "IEEE Trans. CAD of Integrated Circuits and Systems 34(12), pp. 1942-195
 doi = "10.1109/TCAD.2015.2440316"
 role = "The criticality definition VPR 9 uses (relaxed per constraint)"
 checked = "2026-10-28, Crossref (DOI 10.1109/TCAD.2015.2440316): authors Wainberg and Betz, IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol 34 issue 12, pp. 1942-1953, 2015, title as given; the same fields as the comment above calc_relaxed_criticality in vpr/src/timing/timing_util.cpp of the VTR checkout at commit 3c9a4d23b2. The full text was not read."
+
+[[item]]
+id = "cong2003tpeko"
+name = "TPEKO (timing-driven placement with known optimum)"
+kind = "paper"
+aliases = ["Cong03tpeko"]
+authors = "J. Cong, M. Romesis, M. Xie"
+year = 2003
+title = "Optimality and Stability Study of Timing-Driven Placement Algorithms"
+venue = "Proc. Int. Conf. on Computer Aided Design (ICCAD 2003), pp. 472-478"
+doi = "10.1109/iccad.2003.159726"
+role = "Cited by suites/mux-barrel as the model for a known-known benchmark: a structure whose best answer is known at each CAD step. The paper was not read for this entry"
+checked = "2026-11-30, the joined.bib entry Cong03tpeko of the mux paper (authors Cong, Romesis, Xie; ICCAD 2003; pp. 472-478; doi 10.1109/iccad.2003.159726), whose own verification note records a Crossref match of the DOI (title, year and authors agree) on 2026-11-03. The Crossref record was not queried again here; the full text was not read."
