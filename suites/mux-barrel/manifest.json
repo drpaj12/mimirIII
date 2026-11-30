@@ -1,4 +1,5 @@
 {
+ "abc_probe": "VTR 3c9a4d23b2 build/abc/abc (collapse check only)",
  "arch": {
   "arch/k6_N10_40nm.fixed.xml": "b855d725c18c25db75f5fc2f6d34426600e9f9b1683b99398206f8328b7e928e",
   "arch/k6_frac_N10_frac_chain_mem32K_40nm.fixed.xml": "7a752f75602d1d6f473f7caba9926595e4a8a11f814d33f8a56e07a9860807b2",
@@ -18,7 +19,7 @@
  },
  "requested_by": "Peter (mux line; 16-bit barrel set, rotate + shift left)",
  "results": {
-  "results/brute.tsv": "ac93ef5e71f75db291fb458dbf8c61c6f0f44355caeeb5b61bd45d084cd21cca",
+  "results/brute.tsv": "26db02fd563a90a1cb582181ebb2ba187247d5f38d3b9a19eb1fb4a77e505280",
   "results/cells.tsv": "5808f403039ca675edbcdc7936fc5a0d54e4a2a5e729bb0a91faadae3f2dcdf4",
   "results/flow.tsv": "645101e6fa07ab7c3cf42c6979e6644c351347198856bd8132b36c7e367402fc",
   "results/prov/frac/BARREL_ROTATE_16_N10_K6_C16to16_NOT_PIPELINED.default.clusters.tsv": "e322afd866627fcc57577ead7cfceeec46ced3f2031a6daaae30aee2cbeae8a1",
@@ -70,7 +71,9 @@
   "results/prov/n10/BARREL_SHIFTLEFT_16_N10_K6_C4to1_PIPELINED.dense.clusters.tsv": "df49f103878fe0d273f9d1abb895095cba55f1ffacacc6611777d816ed6e842d",
   "results/prov/n10/BARREL_SHIFTLEFT_16_N10_K6_C4to1_PIPELINED.full.clusters.tsv": "cefd3db8d24116ed235705b2cfe9aa469c4c9837c0120ad444a46a35a3e48249",
   "results/prov_luts.tsv": "4fe623b15da7c71a0c6cfa846cc06270e11f83b9778937394bd39593dd20aac9",
-  "results/vprx.tsv": "0d74cbf9fc252e18414ab75631c0f3af8570db649437fec70f56856ff4866246"
+  "results/vprx.tsv": "0d74cbf9fc252e18414ab75631c0f3af8570db649437fec70f56856ff4866246",
+  "variants/abc_probe.tsv": "367f26a3c40c19721a588717641fc21281e0ee8502af7683b06451648261d3ac",
+  "variants/flow.tsv": "63c45cdc87744d783fccaea74629e68b1afdc1c22431101a3ce808862d8fcef3"
  },
  "sources": {
   "rtl/BARREL_ROTATE_16_N10_K6_C16to16_NOT_PIPELINED.v": "a137f3f12549bdf2c4508ae54632e6380d442d5ff9992d93c713b329d9bcb8db",
@@ -89,19 +92,25 @@
   "tb/tb_BARREL_SHIFTLEFT_16_N10_K6_C16to1_NOT_PIPELINED.v": "d331e8191329f11bd8efbfaef9a8cdfe771d6871f8e944b7b5e668593c765b95",
   "tb/tb_BARREL_SHIFTLEFT_16_N10_K6_C4to1_NOT_PIPELINED.v": "167541480e0a0ebfde34c623a07e91c02bf0bbc560e8c1363ea0214c747ba0f3",
   "tb/tb_BARREL_SHIFTLEFT_16_N10_K6_C4to1_PIPELINED.v": "788e8c6bdaec8473abc7161df658388cb87d3227f36779074c0663ba9df74671",
+  "tools/abc_probe.sh": "4c4df818bede34560548c623683e680a222a1500cc32f49c0b1b1cdda45048b6",
   "tools/brute_all.sh": "2f24002fe3e9063b3a04d4975fed94e0903f2089eb47b3e89db1485fce3b1d31",
-  "tools/brute_table.py": "ec102103b22b02316f17b915afefbbfaf2c6adac8f3a5e1996ee6743a5fdca73",
-  "tools/collect.py": "48a51db512242440055663ee21ddadf3ffa95675d470a681b5634e6f8dce0547",
-  "tools/flow.sh": "1c1340a6b2c567e45bf92b78644d94d7548c0e6137ad5f1e12d7f4ff9afd9f8c",
+  "tools/brute_table.py": "b2174973716b37e304a4705c2b3dd14485860c5585f9486f6c848d03cdb1e222",
+  "tools/collect.py": "98e37970a0875cf049a4d061e39c1abdb490c6121c733f25830f5dcc7840b3b9",
+  "tools/flow.sh": "6e8a9b323627671c89571df36c4c9c79392ebf63723c1854ac9a26ed49f621e5",
   "tools/gen.py": "5a9e24715e588b9288b0e0613eb56c4bb5722e1df998258e4efb08a00e8b27af",
-  "tools/netsim.sh": "33b70bd2dce1e9ca5698bff28a2a36d0a731b331dbd69d2404ef9df8a0f8dd2e",
+  "tools/gen_variants.py": "37ff6814e0a42c94a602e26261fbc0cfd85e6f43ca234e0823436724d8acc62d",
+  "tools/netsim.sh": "bb7f3b140b4d50111cbe1fece2d5ca2f35e80b82a783e6e805a9fb51361cb48a",
   "tools/odin_stats.sh": "c455e591d5baa993646fbe84af39ec9455e328a3bf17ca6477ee2401e37187fa",
   "tools/prov.py": "5a349adce69e4b6724d6e2049cb9c1735c0a6425fa190725d2ce8611ce9a4c50",
   "tools/samew.sh": "6575443fa8214bfb0f454c96e978b383bafc557e452eb47b80c6ec6a4322750e",
   "tools/stats_table.py": "62eba42b4f669d80a39ce6a355a0a0c6009c226ce67706ce9b1298bcb82a19de",
   "tools/vprx.py": "2b080b1fd1af8ce28ebf517bd5c07c9c874cb95b76a39d096d1b2828a7ee0d66",
   "tools/vprx_all.sh": "138e24a39e19bc2572e12f9a48b7fc41f53fcc305f6e783f308a17e85ccb7381",
-  "tools/vprx_table.py": "d098443ace2067e75e253df2e2f84f38b02f5b2575dff798febd8bbfdcc5599e"
+  "tools/vprx_table.py": "d098443ace2067e75e253df2e2f84f38b02f5b2575dff798febd8bbfdcc5599e",
+  "variants/src/BARREL_ROTATE_16_N10_K6_C16to1_DTREE_NOT_PIPELINED.v": "5b7dfe6bb25314f0fd98c9d7af4d09b81241d083547ec3905ffe9b38e0169a0e",
+  "variants/src/BARREL_SHIFTLEFT_16_N10_K6_C16to1_DTREE_NOT_PIPELINED.v": "ff4262454b9ba2e49012993ad2cfcc1de0e96810898ccd4bea7e4789c0d10477",
+  "variants/tests/tb_BARREL_ROTATE_16_N10_K6_C16to1_DTREE_NOT_PIPELINED.v": "fefd7bbd581f5c6cb2a474f8f7e74a8d47399fabeb078300ba706f0dd1fbd523",
+  "variants/tests/tb_BARREL_SHIFTLEFT_16_N10_K6_C16to1_DTREE_NOT_PIPELINED.v": "71eaa5e744af357d37ea97aee661a7d8f5a53f119ad276b6388deb5a45c2cdd9"
  },
  "vtr": {
   "commit": "3c9a4d23b27d187bd67c79dc01a18ff1ffc21d9b",

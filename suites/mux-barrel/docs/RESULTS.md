@@ -1,6 +1,6 @@
 # mux-barrel results
 
-Run of 2026-11-30 (Odin III `97221870`, VPR from VTR `3c9a4d23b2`; see `manifest.json`). Tables are in `../results/`.
+Run of 2026-11-30 (Odin III `97221870`, VPR from VTR `3c9a4d23b2`; see `manifest.json`). Tables are in `../results/`; variant files in `../variants/`.
 
 ## 1. Mapping: LUTs against the ideal
 
@@ -84,9 +84,17 @@ CPD in ns. "dense/full" = both arms gave the same packing.
   1.207 ns, 34 % slower than the best, and 86 % of all placements are faster. In n10 SHIFTLEFT
   C4to1_NP full, all 5 seeds land on 1.747 ns, and 92 % of all placements are faster.
 - For the pipelined form on n10, the best 8-cluster placement (dense) is faster than the best
-  6-cluster placement (full): ROTATE 0.944 against 0.973 ns, SHIFTLEFT 0.922 against 0.973 ns. The
-  two arms run at different W (26 against 30, each 1.3 x its own W_min), so this is not a pure
-  packing effect.
+  6-cluster placement (full), also at the same channel width (`tools/samew.sh`, `vprx.py brute --W`,
+  rows `<arm>@W<w>` in `../results/brute.tsv`):
+
+  | function | W | 8 clusters best | 6 clusters best | 6 vs 8 | 6-cluster placements not routed |
+  |---|---|---|---|---|---|
+  | ROTATE | 26 | 0.944 | 0.974 | +3.2 % | 49 of 720 |
+  | ROTATE | 30 | 0.939 | 0.973 | +3.7 % | 12 of 720 |
+  | SHIFTLEFT | 26 | 0.922 | 0.974 | +5.7 % | 32 of 720 |
+  | SHIFTLEFT | 30 | 0.945 | 0.973 | +3.0 % | 0 of 720 |
+
+  The fewest clusters is not the fastest packing here.
 - Some placements do not route at W: 1 of 40,320 (n10 ROTATE C4to1_P dense) and 12 of 720 (n10
   ROTATE C4to1_P full). They are left out of best, median and worst.
 - Not brute-forced (more than 50,000 placements): all n10 C16 cases (10 to 18 clusters) and the
@@ -110,3 +118,42 @@ Table `../results/prov_luts.tsv`. The per-cluster role tables are in `../results
   carries the middle register's line (R2).
 - C16to1 does not attribute per bit. The 16 cases share the 15 `$eq` decoders on `s0`, and the
   shared logic is credited to one case line (150 of 160 LUTs on one statement).
+
+## 5. Why the C16 forms miss the 32-LUT mapping (Peter 2026-11-30)
+
+Question: is the radix structure lost at the logic level, so that the mapper would need suggested
+LUT mappings from the higher structure? Experiment files are in `../variants/` (not part of the
+benchmark set).
+
+| function | form | lowered as | flow LUTs | levels | ABC collapse LUTs | levels |
+|---|---|---|---|---|---|---|
+| ROTATE | C4to1 NP | radix-4 cases | 32 | 2 | 32 | 2 |
+| ROTATE | C16to1 NP | one-hot `$pmux` | 160 | 3 | 32 | 2 |
+| ROTATE | C16to16 NP | one-hot `$pmux` | 160 | 3 | 32 | 2 |
+| ROTATE | C16to1 decision tree | 2:1 tree on select | 32 | 2 | | |
+| SHIFTLEFT | C4to1 NP | radix-4 cases | 32 | 2 | 42 | 3 |
+| SHIFTLEFT | C16to1 NP | one-hot `$pmux` | 76 | 3 | 42 | 3 |
+| SHIFTLEFT | C16to16 NP | one-hot `$pmux` | 81 | 3 | 45 | 3 |
+| SHIFTLEFT | C16to1 decision tree | 2:1 tree on select | 32 | 2 | | |
+
+All rows n10. Same LUTs on frac for the decision-tree variants.
+
+- The front end lowers each 16:1 `case` into a one-hot `$pmux` with 15 `$eq` decoders of `s0`.
+  In that logic no node computes a 4:1 mux of four neighbouring data bits under `s0[1:0]`, so the
+  cut-based mapper cannot pick one.
+- Check 1, `tools/abc_probe.sh` (`../variants/abc_probe.tsv`): ABC (VTR 3c9a4d23b2 build)
+  `collapse; strash; if -K 6` on the mapped netlist rebuilds each output as a global BDD and maps it.
+  ROTATE C16 drops to 32 LUTs at 2 levels. All results are equivalent by ABC `cec`. SHIFTLEFT only
+  reaches 39-45, and `collapse` makes SHIFTLEFT C4to1 worse (32 to 42): a global BDD is not a
+  general answer (its variable order is not the radix order with zero fill).
+- Check 2, `tools/gen_variants.py`: C16to1 written per bit as a binary decision tree on the select
+  (`s0[3]` at the root, `s0[0]` next to the data, no sharing in the source). This is what a front end
+  would emit if it lowered the `case` into 2:1 muxes over the binary select. The unchanged flow
+  (`SRCDIR=<suite>/variants/src RUNS=$BARREL_RUNS/variants tools/flow.sh`) maps both functions to 32 LUTs at 2 levels,
+  the best. RTL and the 4 mapped netlists pass the exhaustive testbench
+  (`VARIANT_ROOT=$BARREL_RUNS/variants tools/netsim.sh`). Structural hashing merges the sub-tree under `s0[3:2]`
+  of bit i with the same sub-tree of bit i-4, so the radix-4 stage appears without being written.
+- Answer: for this structure the mapper does not need suggested LUT mappings. It needs a lowering
+  that keeps the select in binary decision order (Shannon expansion on the select bits). Not tested:
+  other select orders (`s0[0]` at the root), other mux shapes, and the cost of tree lowering on
+  real designs where arms are few or unequal.

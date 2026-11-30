@@ -12,7 +12,9 @@ def _need(name):
     return v
 
 
-RUNS = _need("BARREL_RUNS")
+# RUNS overrides the run root (variants: RUNS=$BARREL_RUNS/variants OUT=<suite>/variants/flow.tsv)
+RUNS = os.environ.get("RUNS") or _need("BARREL_RUNS")
+OUTF = os.environ.get("OUT", f"{S}/results/flow.tsv")
 rows = []
 for d in sorted(glob.glob(f"{RUNS}/*/*/flow")):
     arch, des = d.split("/")[-3:-1]
@@ -34,8 +36,8 @@ for d in sorted(glob.glob(f"{RUNS}/*/*/flow")):
                      min_w=s["min_chan_width"], cpd_ns=round(s["crit_path_ns"], 4), wl=s["wirelength"], lut_levels=levels))
 os.makedirs(f"{S}/results", exist_ok=True)
 cols = list(rows[0])
-with open(f"{S}/results/flow.tsv", "w") as f:
+with open(OUTF, "w") as f:
     f.write("\t".join(cols) + "\n")
     for r in rows:
         f.write("\t".join(str(r[c]) for c in cols) + "\n")
-print(open(f"{S}/results/flow.tsv").read())
+print(open(OUTF).read())
