@@ -1815,3 +1815,640 @@ definition_source = "mimir"
 citations = []
 named_after = []
 validation = "Computed from imported area_clb and clb_tiles; known-answer test in tests/test_aidigit_results.py."
+
+[[metric]]
+key = "walls.cpd_ns"
+description = "Critical path delay of the routed run (ns)"
+unit = "ns"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["marquardt2000tvplace"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.h1"
+description = "Wall height h(1): timing endpoints within 1 percent of the critical path delay of the worst slack Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "endpoints"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.h2"
+description = "Wall height h(2): endpoints within 2 percent of CPD Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "endpoints"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.h5"
+description = "Wall height h(5): endpoints within 5 percent of CPD Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "endpoints"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.h10"
+description = "Wall height h(10): endpoints within 10 percent of CPD Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "endpoints"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.endpoints"
+description = "Timing endpoints in the setup report (E), the denominator of the wall share"
+unit = "endpoints"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.share5"
+description = "Wall share H(5) = h(5) / E"
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.pw5"
+description = "Path wall pw(5): paths (not endpoints) within 5 percent of CPD"
+unit = "paths"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.pw10"
+description = "Path wall pw(10): paths within 10 percent of CPD"
+unit = "paths"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.d10_pct"
+description = "Wall shape d10: relative slack of the 10th worst endpoint, at most 10; small is a tall steep wall Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "percent of CPD"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.class"
+description = "Wall class from h(5): short 0 (3 or fewer), medium 1 (4 to 9), tall 2 (10 or more); the bin is the name. One run: a flag. N seeds: the class of the median wall"
+unit = "class"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.words2"
+description = "Wall words at 2 percent: HDL statements or names the wall endpoints come from Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "words"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.words5"
+description = "Wall words at 5 percent Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "words"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.bits_per_word5"
+description = "Wall endpoints per wall word at 5 percent, h(5) / W(5) Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "endpoints per word"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.max_bits5"
+description = "Most wall endpoints in one word at 5 percent Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "endpoints"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = ["bai2002uncertainty"]
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.bit_symmetric5"
+description = "Bit-symmetric share: share of 5 percent wall endpoints whose word has at least two endpoints in the wall"
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.mapped5"
+description = "Mapping coverage: share of 5 percent wall endpoints the name map knows"
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.cell_words5"
+description = "Wall words at 5 percent counted with the Odin III provenance record in place of file:line"
+unit = "words"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.trunk2"
+description = "Trunk share T(2): largest share of the 2 percent wall paths through one LUT"
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.trunk5"
+description = "Trunk share T(5): largest share of the 5 percent wall paths through one LUT Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.break2"
+description = "Break size B(2): fewest LUTs whose removal cuts every 2 percent wall path (max flow, Menger) Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "LUTs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.break5"
+description = "Break size B(5): fewest LUTs whose removal cuts every 5 percent wall path Arm walls-run: the first run. Arm walls-seeds: median, min and max over the routed seeds in the bin."
+unit = "LUTs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run or N seeds"
+
+[[metric]]
+key = "walls.break_ratio5"
+description = "Break ratio B(5) / h(5): near 1 when each endpoint needs its own fix, near 0 for one trunk"
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.nolut2"
+description = "2 percent wall paths with no LUT (not cut by removing a LUT)"
+unit = "paths"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.nolut5"
+description = "5 percent wall paths with no LUT"
+unit = "paths"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.removal_gain_pct"
+description = "Removal gain: how much CPD falls if the worst path alone is fixed, least relative slack of the paths sharing no LUT with it; 0 means no gain"
+unit = "percent of CPD"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.report_truncated"
+description = "1 when the setup report was cut, so a count may be a lower bound; else 0"
+unit = "flag"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.seeds_runs"
+description = "Seeds that routed and entered the statistics"
+unit = "runs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.seeds_failed"
+description = "Seeds that did not route (the length of failed_seeds); they are left out of the statistics"
+unit = "runs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.seeds_requested"
+description = "Seeds asked for (routed plus failed)"
+unit = "runs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.seeds_routed"
+description = "Seeds that routed"
+unit = "runs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.worst_word_share"
+description = "Share of the runs whose worst-slack endpoint is in the most common worst word"
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.balls_count"
+description = "Critical balls: connected components of LUTs with criticality index rho_N at least 0.20; needs 10 or more seeds"
+unit = "balls"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["vanslyke1963pert", "dodin1985criticality", "visweswariah2004ssta", "marquardt2000tvplace"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.ball_main_luts"
+description = "LUTs in the largest critical ball"
+unit = "LUTs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["vanslyke1963pert", "marquardt2000tvplace"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.ball_main_share"
+description = "Largest critical ball as a share of the design LUTs"
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["vanslyke1963pert", "marquardt2000tvplace"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.ball_luts"
+description = "LUTs in all critical balls"
+unit = "LUTs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["vanslyke1963pert", "marquardt2000tvplace"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.hot_luts"
+description = "Hot LUTs: criticality index rho_N with the lower end of its 90 percent interval above 0.5"
+unit = "LUTs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["vanslyke1963pert", "dodin1985criticality", "visweswariah2004ssta"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.wall_luts_in_ball5"
+description = "Share of 5 percent wall LUTs that are in a ball; per run, then median, min and max over the seeds"
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["marquardt2000tvplace"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.ball_luts_on_wall5"
+description = "Share of ball LUTs that are on the 5 percent wall; per run, then median, min and max over the seeds"
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["marquardt2000tvplace"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.wall_paths_in_ball5"
+description = "Share of 5 percent wall paths that touch a ball; per run, then median, min and max over the seeds"
+unit = "fraction"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["marquardt2000tvplace"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.wall_balls5"
+description = "Distinct balls the 5 percent wall touches; per run, then median, min and max over the seeds"
+unit = "balls"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["marquardt2000tvplace"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.core5_luts"
+description = "LUTs on a 5 percent wall path in at least 30 percent of the runs (the core of the wall)"
+unit = "LUTs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.cruciality_defined"
+description = "LUTs with a cruciality index (needs 10 or more values that vary)"
+unit = "LUTs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["williams1992criticality"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.cruciality_ever_nc"
+description = "LUTs that were near-critical in at least one run and have a cruciality index"
+unit = "LUTs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["williams1992criticality"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.cruciality_spearman_rho_n"
+description = "Spearman rank correlation of the cruciality index with rho_N over the ever near-critical LUTs"
+unit = "correlation"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["williams1992criticality", "vanslyke1963pert"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.cruciality_spearman_rho_c"
+description = "Spearman rank correlation of the cruciality index with rho_C over the ever near-critical LUTs"
+unit = "correlation"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = ["williams1992criticality", "vanslyke1963pert"]
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
+key = "walls.multi_clock"
+description = "1 when the design has more than one clock; the wall is then over all clock domains together. Else 0"
+unit = "flag"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.name_map"
+description = "1 when the run had a name map; 0 means the word metrics (words2, words5, bits_per_word5, max_bits5, bit_symmetric5, cell_words5, worst_word_share) count each endpoint as its own word and are not meaningful"
+unit = "flag"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.channel_width_mode"
+description = "How the channel width was set: single run 0, fixed 1, search 2; the name is the bin. The per-seed widths are not stored"
+unit = "class"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"

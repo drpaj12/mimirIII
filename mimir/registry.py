@@ -21,6 +21,7 @@ class Metric:
     citations: tuple[str, ...]  # works the definition or method rests on
     named_after: tuple[str, ...]  # works the name follows; context only, definitions not read
     validation: str
+    run_type: str = ""  # walls.*: "one run", "N seeds" or "one run or N seeds"
 
 
 def _str_list(item: dict[str, object], key: str) -> tuple[str, ...]:
@@ -53,6 +54,7 @@ def _metric(item: dict[str, object]) -> Metric:
         citations=_str_list(item, "citations"),
         named_after=_str_list(item, "named_after"),
         validation=_text(item, "validation"),
+        run_type=str(item.get("run_type", "")),
     )
 
 
