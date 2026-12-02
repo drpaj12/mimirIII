@@ -130,6 +130,19 @@ class Import(unittest.TestCase):
         with self.assertRaises(ValueError):
             walls.import_run_dir(store, run_dir({"label": "x"}), "d", "s")
 
+    def test_two_pass_directory(self) -> None:
+        d = Path(tmpdir())
+        (d / "pass1" / "walls").mkdir(parents=True)
+        (d / "pass1" / "walls" / "walls.json").write_text(json.dumps(record()), encoding="utf-8")
+        (d / "summary.json").write_text(json.dumps({"walls": record(False)}), encoding="utf-8")
+        loaded = walls.load_run_dir(d)
+        self.assertEqual(loaded.kind, "pass1/walls/walls.json")
+        self.assertIn("seeds", loaded.record)
+        top = run_dir(record(False))  # walls/walls.json wins over pass1
+        (top / "pass1" / "walls").mkdir(parents=True)
+        (top / "pass1" / "walls" / "walls.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(walls.load_run_dir(top).kind, "walls.json")
+
     def test_cli(self) -> None:
         db = Path(tmpdir()) / "t.db"
         self.assertEqual(main(["import-walls", str(db), str(run_dir(record())),

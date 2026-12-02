@@ -17,7 +17,7 @@ re-derive it. This page holds no result for any design.
     odin3-flow design.v --top top --walls --walls-seeds 20 --out run    # seeds 1 to 20
     mimir import-walls mimir.db run --design NAME [--source S] [--arch A] [--tool-commit C]
 
-`mimir import-walls` reads `run/walls/walls.json`; when that file is missing it reads the `walls` key of
+`mimir import-walls` reads `run/walls/walls.json`; when that file is missing it reads `run/pass1/walls/walls.json` (a `--two-pass` run keeps its seeds there) and prints which file it used; failing both it reads the `walls` key of
 `run/summary.json`, which holds a shorter record (fewer seed statistics). It writes rows of the `records` table
 (no schema change) under metrics `walls.*`, registered in `mimir/data/metrics.toml` with unit, `run_type` and
 citations. Level is `routed`. Importing the same (source, design, arch) again replaces its walls rows.

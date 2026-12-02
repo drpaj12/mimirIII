@@ -499,7 +499,7 @@ def _cmd_import_walls(args: argparse.Namespace) -> int:
         return 1
     finally:
         store.close()
-    print(f"walls records {n}")
+    print(f"walls records {n} from {walls.load_run_dir(Path(args.run_dir)).kind}")
     return 0
 
 

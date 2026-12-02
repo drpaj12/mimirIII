@@ -154,18 +154,20 @@ def sha256_bytes(data: bytes) -> str:
 class Loaded:
     record: dict[str, Any]
     sha256: str
-    kind: str  # "walls.json" or "summary.json"
+    kind: str  # "walls.json", "pass1/walls/walls.json" or "summary.json"
 
 
 def load_run_dir(run_dir: Path) -> Loaded:
-    """The record of a run directory: `walls/walls.json`, else the `walls` key of
-    `summary.json`. ValueError when neither exists or the file is not a walls record."""
+    """The record of a run directory: `walls/walls.json`, else `pass1/walls/walls.json` (a
+    `--two-pass` run keeps its seeds in pass 1), else the `walls` key of `summary.json`.
+    ValueError when none exists or the file is not a walls record."""
     full = run_dir / "walls" / "walls.json"
+    pass1 = run_dir / "pass1" / "walls" / "walls.json"
     summary = run_dir / "summary.json"
-    if full.is_file():
-        data = full.read_bytes()
+    if full.is_file() or pass1.is_file():
+        data = (full if full.is_file() else pass1).read_bytes()
         rec = json.loads(data)
-        kind = "walls.json"
+        kind = "walls.json" if full.is_file() else "pass1/walls/walls.json"
     elif summary.is_file():
         data = summary.read_bytes()
         rec = json.loads(data).get("walls")
