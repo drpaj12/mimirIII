@@ -487,6 +487,22 @@ def _cmd_citations(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_import_walls(args: argparse.Namespace) -> int:
+    from mimir import walls
+
+    store = Store(args.db)
+    try:
+        n = walls.import_run_dir(store, Path(args.run_dir), args.design, args.source, args.arch,
+                                 args.tool_commit)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        store.close()
+    print(f"walls records {n}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="mimir", description="Mimir III circuit knowledge base")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -577,6 +593,16 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--full-requested", type=int, help="--timing_report_npaths of --full-report "
                    "(the report must hold fewer paths)")
     s.set_defaults(fn=_cmd_import_timing)
+    s = sub.add_parser("import-walls", help="slack wall and critical ball characteristics of an "
+                       "odin3-flow run (walls/walls.json)")
+    s.add_argument("db")
+    s.add_argument("run_dir", help="odin3-flow output directory (walls/walls.json, else "
+                   "summary.json key walls)")
+    s.add_argument("--design", required=True)
+    s.add_argument("--source", default="odin3-flow-walls")
+    s.add_argument("--arch", default="")
+    s.add_argument("--tool-commit", default="")
+    s.set_defaults(fn=_cmd_import_walls)
     s = sub.add_parser("hdl-graph", help="line-level HDL graph of runs from their stored blif and "
                        "map blobs (schema 7); idempotent. Back the store up first")
     s.add_argument("db")
