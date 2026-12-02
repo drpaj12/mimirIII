@@ -29,11 +29,14 @@ def record(seeds: bool = True) -> dict[str, Any]:
         "ties": {"trunk2": 1.0, "trunk5": 0.5, "break2": 1, "break5": 2, "break_ratio5": 0.25,
                  "nolut2": 0, "nolut5": 1},
         "headroom": {"gain2": {"E": 2, "W": 1, "B": 1}, "removal_gain_pct": 0.0},
-        "report": {"paths": 30, "truncated": False, "saturated_at": [], "clocks": 1},
+        "report": {"paths": 30, "truncated": False, "saturated_at": [], "clocks": 1,
+                   "multi_clock": False},
+        "channel_width": {"mode": "single run", "per_seed": [10]},
     }
     if seeds:
         rec["seeds_requested"] = 12
         rec["seeds_routed"] = 11
+        rec["failed_seeds"] = [{"seed": 12, "W": 8, "reason": "unroutable"}]
         rec["seeds"] = {
             "runs": 11,
             "wall": {"runs": 11, "h5": spread(5, 2, 9), "h1": spread(1, 1, 2),
@@ -97,6 +100,64 @@ class Rows(unittest.TestCase):
         self.assertEqual(got[("walls.seeds_runs", "walls-seeds", "")], 5.0)
 
 
+class Flags(unittest.TestCase):
+    def test_flags_and_width_mode(self) -> None:
+        got = {(m, a, b): v for m, a, b, v in walls.rows_of(record(seeds=False))}
+        self.assertEqual(got[("walls.multi_clock", "walls-run", "")], 0.0)
+        self.assertEqual(got[("walls.name_map", "walls-run", "")], 1.0)
+        self.assertEqual(got[("walls.channel_width_mode", "walls-run", "single run")], 0.0)
+
+    def test_multi_clock_no_name_map_fixed_width(self) -> None:
+        rec = record(seeds=False)
+        rec["report"]["multi_clock"] = True
+        rec["report"]["truncated"] = True
+        rec["name_map"] = False
+        rec["provenance"]["mapped5"] = None
+        rec["channel_width"] = {"mode": "fixed", "per_seed": [10, 12]}
+        got = {(m, a, b): v for m, a, b, v in walls.rows_of(rec)}
+        self.assertEqual(got[("walls.multi_clock", "walls-run", "")], 1.0)
+        self.assertEqual(got[("walls.name_map", "walls-run", "")], 0.0)
+        self.assertEqual(got[("walls.report_truncated", "walls-run", "")], 1.0)
+        self.assertEqual(got[("walls.channel_width_mode", "walls-run", "fixed")], 1.0)
+        self.assertNotIn(("walls.mapped5", "walls-run", ""), got)
+
+    def test_absent_flags_give_no_rows(self) -> None:
+        rec = record(seeds=False)
+        del rec["name_map"], rec["channel_width"]
+        rec["report"] = {"multi_clock": "yes"}
+        keys = {m for m, _, _, _ in walls.rows_of(rec)}
+        for k in ("walls.name_map", "walls.multi_clock", "walls.channel_width_mode",
+                  "walls.report_truncated"):
+            self.assertNotIn(k, keys)
+
+
+class SeedCounts(unittest.TestCase):
+    def test_counts_without_seeds_block(self) -> None:
+        rec = record(seeds=False)
+        rec.update({"seeds_requested": 3, "seeds_routed": 1,
+                    "failed_seeds": [{"seed": 2, "W": 8, "reason": "x"},
+                                     {"seed": 3, "W": 8, "reason": "x"}]})
+        got = {(m, a, b): v for m, a, b, v in walls.rows_of(rec)}
+        self.assertEqual(got[("walls.seeds_requested", "walls-seeds", "")], 3.0)
+        self.assertEqual(got[("walls.seeds_routed", "walls-seeds", "")], 1.0)
+        self.assertEqual(got[("walls.seeds_failed", "walls-seeds", "")], 2.0)
+        self.assertNotIn(("walls.seeds_runs", "walls-seeds", ""), got)
+
+    def test_failed_seeds_with_block(self) -> None:
+        rec = record()
+        got = {(m, a, b): v for m, a, b, v in walls.rows_of(rec)}
+        self.assertEqual(got[("walls.seeds_failed", "walls-seeds", "")], 1.0)
+        self.assertEqual(got[("walls.seeds_runs", "walls-seeds", "")], 11.0)
+
+    def test_all_null_seed_wall(self) -> None:
+        rec = record(seeds=False)
+        rec["seeds"] = {"runs": 4, "wall": {"h5": {"median": None, "min": None, "max": None},
+                                            "class": None}}
+        got = {(m, a, b): v for m, a, b, v in walls.rows_of(rec)}
+        self.assertNotIn(("walls.h5", "walls-seeds", "median"), got)
+        self.assertEqual(got[("walls.seeds_runs", "walls-seeds", "")], 4.0)
+
+
 class Registry(unittest.TestCase):
     def test_every_row_is_registered_and_every_metric_is_used(self) -> None:
         reg = {k: m for k, m in load_registry().items() if k.startswith("walls.")}
@@ -111,9 +172,10 @@ class Registry(unittest.TestCase):
 class Import(unittest.TestCase):
     def test_import_and_reimport(self) -> None:
         store = Store(Path(tmpdir()) / "t.db")
-        n = walls.import_run_dir(store, run_dir(record()), "d1", "src")
+        n, kind = walls.import_run_dir(store, run_dir(record()), "d1", "src")
+        self.assertEqual(kind, "walls.json")
         self.assertEqual(store.count("metric LIKE 'walls.%'"), n)
-        again = walls.import_run_dir(store, run_dir(record()), "d1", "src")
+        again, _ = walls.import_run_dir(store, run_dir(record()), "d1", "src")
         self.assertEqual(again, n)
         self.assertEqual(store.count("metric LIKE 'walls.%'"), n)
         row = store.db.execute(
@@ -124,7 +186,13 @@ class Import(unittest.TestCase):
     def test_summary_fallback_and_errors(self) -> None:
         store = Store(Path(tmpdir()) / "t.db")
         summary = run_dir(record(False), "summary")
-        self.assertGreater(walls.import_run_dir(store, summary, "d", "s"), 0)
+        n, kind = walls.import_run_dir(store, summary, "d", "s")
+        self.assertGreater(n, 0)
+        self.assertEqual(kind, "summary.json")
+        bad = Path(tmpdir())
+        (bad / "summary.json").write_text("[1, 2]", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            walls.import_run_dir(store, bad, "d", "s")
         with self.assertRaises(ValueError):
             walls.import_run_dir(store, Path(tmpdir()), "d", "s")
         with self.assertRaises(ValueError):

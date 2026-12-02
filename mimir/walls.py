@@ -28,6 +28,7 @@ ARM_RUN = "walls-run"
 ARM_SEEDS = "walls-seeds"
 LEVEL = "routed"
 CLASS_ORDER = ("short", "medium", "tall")
+WIDTH_MODES = ("single run", "fixed", "search")
 SPREAD_BINS = ("median", "min", "max")
 
 # Part of the run record -> metrics (key suffix after `walls.`, field in that part).
@@ -91,10 +92,30 @@ def run_rows(rec: Mapping[str, Any]) -> list[Row]:
             if (v := _num(src.get(field))) is not None:
                 out.append((f"walls.{key}", ARM_RUN, "", v))
     out += class_row(ARM_RUN, _part(rec, "wall").get("class"))
-    report = _part(rec, "report")
-    if isinstance(report.get("truncated"), bool):
-        out.append(("walls.report_truncated", ARM_RUN, "", float(report["truncated"])))
+    out += flag_rows(rec)
+    mode = _part(rec, "channel_width").get("mode")
+    if isinstance(mode, str) and mode in WIDTH_MODES:
+        out.append(("walls.channel_width_mode", ARM_RUN, mode, float(WIDTH_MODES.index(mode))))
     return out
+
+
+def flag_rows(rec: Mapping[str, Any]) -> list[Row]:
+    """The run flags (1 true, 0 false); an absent or non-boolean flag gives no row."""
+    report = _part(rec, "report")
+    flags = (("report_truncated", report.get("truncated")),
+             ("multi_clock", report.get("multi_clock")), ("name_map", rec.get("name_map")))
+    return [(f"walls.{key}", ARM_RUN, "", float(v)) for key, v in flags if isinstance(v, bool)]
+
+
+def seed_count_rows(rec: Mapping[str, Any]) -> list[Row]:
+    """Seeds asked for, routed and failed. Written whenever the record has them, with or without
+    a `seeds` block (a run with fewer than 2 routed seeds has none)."""
+    failed = rec.get("failed_seeds")
+    counts = (("seeds_requested", rec.get("seeds_requested")),
+              ("seeds_routed", rec.get("seeds_routed")),
+              ("seeds_failed", len(failed) if isinstance(failed, list) else None))
+    return [(f"walls.{key}", ARM_SEEDS, "", v) for key, num in counts
+            if (v := _num(num)) is not None]
 
 
 def _spread_rows(key: str, spread: object) -> list[Row]:
@@ -112,16 +133,15 @@ def _detail_rows(src: Mapping[str, Any], fields_: tuple[tuple[str, str], ...]) -
 def seeds_rows(rec: Mapping[str, Any]) -> list[Row]:
     """Rows of the statistics over N seeds. Reads `seeds` of walls.json; also accepts the short
     `seeds` block of summary.json (h5, d10_pct and break5 spreads, the class, a ball count)."""
+    out = seed_count_rows(rec)
     seeds = _part(rec, "seeds")
     if not seeds:
-        return []
+        return out
     wall = _part(seeds, "wall") or seeds
-    out: list[Row] = []
     for key in SPREAD_FIELDS:
         out += _spread_rows(key, wall.get(key))
     out += class_row(ARM_SEEDS, wall.get("class"))
-    scalars = (("seeds_runs", seeds.get("runs")), ("seeds_requested", rec.get("seeds_requested")),
-               ("seeds_routed", rec.get("seeds_routed")),
+    scalars = (("seeds_runs", seeds.get("runs")),
                ("worst_word_share", _part(wall, "worst_word").get("share")))
     for key, num in scalars:
         if (v := _num(num)) is not None:
@@ -170,7 +190,8 @@ def load_run_dir(run_dir: Path) -> Loaded:
         kind = "walls.json" if full.is_file() else "pass1/walls/walls.json"
     elif summary.is_file():
         data = summary.read_bytes()
-        rec = json.loads(data).get("walls")
+        whole = json.loads(data)
+        rec = whole.get("walls") if isinstance(whole, dict) else None
         kind = "summary.json"
     else:
         raise ValueError("no walls/walls.json and no summary.json in the run directory")
@@ -180,8 +201,9 @@ def load_run_dir(run_dir: Path) -> Loaded:
 
 
 def import_run_dir(store: Store, run_dir: Path, design: str, source: str,
-                   arch: str = "", tool_commit: str = "") -> int:
-    """Read the walls of one odin3-flow run directory into `store`; return the rows written.
+                   arch: str = "", tool_commit: str = "") -> tuple[int, str]:
+    """Read the walls of one odin3-flow run directory into `store`; return the rows written and
+    the name of the file read.
 
     A re-import of the same (source, design, arch) replaces its walls rows."""
     loaded = load_run_dir(run_dir)
@@ -194,5 +216,5 @@ def import_run_dir(store: Store, run_dir: Path, design: str, source: str,
     records = [replace(ctx, arm=arm, seed=1 if arm == ARM_RUN else -1).rec(m, LEVEL, v, b)
                for m, arm, b, v in rows]
     store.replace_measured(records)
-    return len(records)
+    return len(records), loaded.kind
 

@@ -492,14 +492,14 @@ def _cmd_import_walls(args: argparse.Namespace) -> int:
 
     store = Store(args.db)
     try:
-        n = walls.import_run_dir(store, Path(args.run_dir), args.design, args.source, args.arch,
-                                 args.tool_commit)
+        n, kind = walls.import_run_dir(store, Path(args.run_dir), args.design, args.source,
+                                       args.arch, args.tool_commit)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     finally:
         store.close()
-    print(f"walls records {n} from {walls.load_run_dir(Path(args.run_dir)).kind}")
+    print(f"walls records {n} from {kind}")
     return 0
 
 

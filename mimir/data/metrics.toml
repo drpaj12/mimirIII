@@ -2181,6 +2181,19 @@ validation = "Read from the odin3-flow walls record by mimir/walls.py; the field
 run_type = "N seeds"
 
 [[metric]]
+key = "walls.seeds_failed"
+description = "Seeds that did not route (the length of failed_seeds); they are left out of the statistics"
+unit = "runs"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "N seeds"
+
+[[metric]]
 key = "walls.seeds_requested"
 description = "Seeds asked for (routed plus failed)"
 unit = "runs"
@@ -2295,7 +2308,7 @@ definition_source = "odin3"
 citations = ["marquardt2000tvplace"]
 named_after = []
 validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
-run_type = "N seeds (bins median, min, max)"
+run_type = "N seeds"
 
 [[metric]]
 key = "walls.ball_luts_on_wall5"
@@ -2308,7 +2321,7 @@ definition_source = "odin3"
 citations = ["marquardt2000tvplace"]
 named_after = []
 validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
-run_type = "N seeds (bins median, min, max)"
+run_type = "N seeds"
 
 [[metric]]
 key = "walls.wall_paths_in_ball5"
@@ -2321,7 +2334,7 @@ definition_source = "odin3"
 citations = ["marquardt2000tvplace"]
 named_after = []
 validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
-run_type = "N seeds (bins median, min, max)"
+run_type = "N seeds"
 
 [[metric]]
 key = "walls.wall_balls5"
@@ -2334,7 +2347,7 @@ definition_source = "odin3"
 citations = ["marquardt2000tvplace"]
 named_after = []
 validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
-run_type = "N seeds (bins median, min, max)"
+run_type = "N seeds"
 
 [[metric]]
 key = "walls.core5_luts"
@@ -2400,3 +2413,42 @@ citations = ["williams1992criticality", "vanslyke1963pert"]
 named_after = []
 validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
 run_type = "N seeds"
+
+[[metric]]
+key = "walls.multi_clock"
+description = "1 when the design has more than one clock; the wall is then over all clock domains together. Else 0"
+unit = "flag"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.name_map"
+description = "1 when the run had a name map; 0 means the word metrics (words2, words5, bits_per_word5, max_bits5, bit_symmetric5, cell_words5, worst_word_share) count each endpoint as its own word and are not meaningful"
+unit = "flag"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"
+
+[[metric]]
+key = "walls.channel_width_mode"
+description = "How the channel width was set: single run 0, fixed 1, search 2; the name is the bin. The per-seed widths are not stored"
+unit = "class"
+levels = ["routed"]
+kind = "imported"
+measurer = "import-walls"
+definition_source = "odin3"
+citations = []
+named_after = []
+validation = "Read from the odin3-flow walls record by mimir/walls.py; the field mapping is checked with a hand-made walls.json in tests/test_walls.py. The odin3 measure is defined in docs/user/slack-walls.md of the Odin III repository."
+run_type = "one run"

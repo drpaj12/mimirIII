@@ -64,7 +64,15 @@ one LUT), `break2`, `break5` (fewest LUTs whose removal cuts every wall path, ex
 Removal gain: `walls.removal_gain_pct`, how much CPD falls if the worst path alone is fixed. 0 means fixing
 that path gains nothing.
 
-Report: `walls.report_truncated` is 1 when the setup report was cut, so a count may be a lower bound.
+Run flags, all in `walls-run`, 1 true and 0 false, absent when the file does not say:
+`walls.report_truncated` (the setup report was cut, so a count may be a lower bound),
+`walls.multi_clock` (more than one clock; the wall is over all domains together) and `walls.name_map`
+(the run had a name map; when 0 every endpoint is its own word, so `words2`, `words5`, `bits_per_word5`,
+`max_bits5`, `bit_symmetric5`, `cell_words5` and `worst_word_share` mean little). `walls.mapped5` is null
+without a name map and then has no record. `walls.channel_width_mode` is `single run` 0, `fixed` 1 or
+`search` 2 (the name in the bin); the per-seed widths are not stored.
+
+Not stored: the per-word list (`word_freq5`, `top_words5`) and the class runs; only the worst word share is kept.
 
 ### Over N seeds (10 or more for the parts below)
 
@@ -76,7 +84,7 @@ graphs is in `visweswariah2004ssta`.
 
 | key | meaning | unit |
 |---|---|---|
-| `walls.seeds_requested`, `seeds_routed`, `seeds_runs` | seeds asked for, seeds that routed, seeds in the statistics (seeds used) | runs |
+| `walls.seeds_requested`, `seeds_routed`, `seeds_failed`, `seeds_runs` | seeds asked for, seeds that routed, seeds that did not (length of `failed_seeds`), seeds in the statistics (seeds used); the first three are stored even when fewer than 2 seeds routed and there is no statistics block | runs |
 | `walls.balls_count` | critical balls: connected LUTs with rho_N at least 0.20 | balls |
 | `walls.ball_main_luts`, `ball_main_share`, `ball_luts` | largest ball (LUTs, share of the design), LUTs in all balls | LUTs, fraction |
 | `walls.hot_luts` | LUTs whose rho_N interval lies above 0.5 | LUTs |
@@ -96,11 +104,11 @@ verified (see the `checked` note), so the definition is Odin III's.
 * Use the median of 5 runs for a height or a break size, and 10 runs to be confident of the class.
 * Balls and `hot_luts`: 10 runs. The size of the largest ball and the cruciality values: 20 runs.
 * Below 10 runs the tool writes no ball, rho or cruciality; those keys are then absent, not 0.
-* A seed that does not route is left out; compare `seeds_requested` with `seeds_routed`.
+* A seed that does not route is left out; compare `seeds_requested` with `seeds_routed`, or read `seeds_failed`.
 
 ## Limits
 
-One clock domain is assumed (a multi-clock design is flagged in the walls file; its wall is over all domains
+One clock domain is assumed (a multi-clock design has `walls.multi_clock` 1; its wall is over all domains
 together). The words are source statements, so several registers on one line count as one word. The ball
 threshold (rho_N at least 0.20) and the 0.80 near-critical level are choices; the ball count depends on them.
 A slack wall as a measured per-design characteristic, the critical ball, the trunk and the break size are
